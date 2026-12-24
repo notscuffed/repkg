@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=RePKG
+Comment=Extract Wallpaper Engine PKG files and convert TEX images
+Exec=repkg
+Icon=repkg
+Terminal=false
+Categories=Utility;Archiving;

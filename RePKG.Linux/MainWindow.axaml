@@ -1,0 +1,50 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="RePKG.Linux.MainWindow"
+        Title="RePKG" Width="820" Height="640" MinWidth="640" MinHeight="480">
+    <Grid Margin="12" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12">
+
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+            <TextBlock Text="Input" VerticalAlignment="Center" />
+            <TextBox x:Name="InputBox" Grid.Column="1" PlaceholderText="PKG file, TEX file or folder" />
+            <Button Grid.Column="2" Content="File…" Click="PickInputFile" />
+            <Button Grid.Column="3" Content="Folder…" Click="PickInputFolder" />
+
+            <TextBlock Grid.Row="1" Text="Output" VerticalAlignment="Center" />
+            <TextBox x:Name="OutputBox" Grid.Row="1" Grid.Column="1" />
+            <Button Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Content="Folder…"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="PickOutputFolder" />
+        </Grid>
+
+        <StackPanel Grid.Row="1" Spacing="4">
+            <UniformGrid Columns="2">
+                <CheckBox x:Name="ConvertTex" IsChecked="True" Content="Convert TEX entries to images" />
+                <CheckBox x:Name="Overwrite" Content="Overwrite existing files" />
+                <CheckBox x:Name="SingleDir" Content="Put all files in one folder" />
+                <CheckBox x:Name="Recursive" IsChecked="True" Content="Folder: search subfolders" />
+                <CheckBox x:Name="CopyProject" Content="Copy project.json and preview" />
+                <CheckBox x:Name="UseName" Content="Folder: name output after wallpaper title" />
+                <CheckBox x:Name="TexFolder" Content="Folder: convert loose TEX files, not PKGs" />
+            </UniformGrid>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <ComboBox x:Name="ExtMode" SelectedIndex="0" Width="220">
+                    <ComboBoxItem Content="Extract all file types" />
+                    <ComboBoxItem Content="Only these extensions:" />
+                    <ComboBoxItem Content="Skip these extensions:" />
+                </ComboBox>
+                <TextBox x:Name="Extensions" Width="240" PlaceholderText="tex,json" />
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+            <Button x:Name="ExtractButton" Classes="accent" Content="Extract" Click="RunExtract" />
+            <Button x:Name="InfoButton" Content="List contents" Click="RunInfo" />
+            <Button x:Name="CancelButton" Content="Cancel" IsEnabled="False" Click="Cancel" />
+            <Button Content="Open output folder" Click="OpenOutput" />
+            <TextBlock x:Name="Status" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <TextBox x:Name="Log" Grid.Row="3" IsReadOnly="True" AcceptsReturn="True"
+                 FontFamily="monospace" FontSize="12" VerticalContentAlignment="Top" />
+    </Grid>
+</Window>

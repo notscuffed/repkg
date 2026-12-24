@@ -11,6 +11,21 @@ Feel free to report errors.
 - Convert TEX to image
 - Dump PKG/TEX info
 
+# Linux
+Make the AppImage executable and open it, everything it needs is included:
+```
+chmod +x RePKG-x86_64.AppImage
+./RePKG-x86_64.AppImage
+```
+Without arguments it opens a small window. With arguments it works like the command line version described below:
+```
+./RePKG-x86_64.AppImage extract -r -c -o ./output ~/.local/share/Steam/steamapps/workshop/content/431960
+```
+If your system has no FUSE, add `--appimage-extract-and-run` as the first argument.
+
+To build the AppImage yourself, install the .NET 10 SDK and run `./linux/build-appimage.sh`.
+The result is saved in the `Publish` directory.
+
 ### Commands
 - help - shows those commands, use `help "extract"` and `help "info"` to see options for them
 - extract - extracts specified PKG/TEX file, or files from folder

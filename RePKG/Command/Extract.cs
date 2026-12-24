@@ -126,7 +126,9 @@ namespace RePKG.Command
 
         private static void ExtractPkgDirectory(DirectoryInfo directoryInfo)
         {
-            var rootDirectoryLength = directoryInfo.FullName.Length + 1;
+            // FullName keeps a trailing separator if the input had one
+            var rootDirectoryLength = directoryInfo.FullName
+                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Length + 1;
 
             if (_options.Recursive)
             {

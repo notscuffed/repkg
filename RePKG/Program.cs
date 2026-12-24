@@ -8,7 +8,7 @@ namespace RePKG
     {
         public static bool Closing;
 
-        private static void Main(string[] args)
+        internal static void Main(string[] args)
         {
             Console.CancelKeyPress += Cancel;
 

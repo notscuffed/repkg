@@ -170,7 +170,7 @@ namespace RePKG.Command
             if (!string.IsNullOrEmpty(_options.TitleFilter))
             {
                 var title = (string) project.title;
-                if (!title.Contains(_options.TitleFilter, StringComparison.OrdinalIgnoreCase))
+                if (!Extensions.Contains(title, _options.TitleFilter, StringComparison.OrdinalIgnoreCase))
                     return false;
             }
 

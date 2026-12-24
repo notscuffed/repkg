@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <RootNamespace>RePKG.Linux</RootNamespace>
+        <AssemblyName>repkg</AssemblyName>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <StartupObject>RePKG.Linux.LinuxProgram</StartupObject>
+        <Version>0.4.0</Version>
+        <Copyright>Copyright © NotScuffed 2025</Copyright>
+        <!-- Avoids a dependency on the libicu version of the host distribution -->
+        <InvariantGlobalization>true</InvariantGlobalization>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    </PropertyGroup>
+
+    <!-- The commands are shared with the Windows (.NET Framework) project -->
+    <ItemGroup>
+        <Compile Include="..\RePKG\*.cs" LinkBase="Shared" />
+        <Compile Include="..\RePKG\Command\*.cs" LinkBase="Shared\Command" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\RePKG.Application\RePKG.Application.csproj" />
+        <ProjectReference Include="..\RePKG.Core\RePKG.Core.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" Version="12.2.2" />
+        <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+        <PackageReference Include="CommandLineParser" Version="2.9.1" />
+        <!-- Newest 2.1 patch release, RePKG.Application references an older one with known vulnerabilities -->
+        <PackageReference Include="SixLabors.ImageSharp" Version="2.1.13" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="..\THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+        <None Include="..\LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+</Project>
